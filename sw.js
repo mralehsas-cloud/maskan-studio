@@ -1,6 +1,6 @@
 /* Maskan Studio service worker: works offline after the first visit.
    Pages: network first (updates show at once), cached copy when offline. Other files: cache first. */
-const CACHE = 'maskan-154a4f0a50';
+const CACHE = 'maskan-7dfc89416e';
 const CORE = ['./', './index.html', './favicon.svg', './icon-192.png', './icon-512.png', './manifest.webmanifest', './about.html', './contact.html', './privacy.html', './terms.html', './refund.html'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
