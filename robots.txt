@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mralehsas-cloud.github.io/maskan-studio/sitemap.xml
